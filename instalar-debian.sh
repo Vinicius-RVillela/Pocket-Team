@@ -59,9 +59,17 @@ pacote="versoes do Pocket Team/$versao"
 if [ ! -f "$pacote/programa.tar.zst" ]; then
   echo "Baixando o Pocket Team $versao..."
   base=https://github.com/Vinicius-RVillela/Pocket-Team/releases/download/v$versao
-  for f in programa.tar.zst versao.json; do
-    curl -fL --progress-bar -o "$t/$f" "$base/$f"
+  curl -fL --progress-bar -o "$t/versao.json" "$base/versao.json"
+  # O pacote vai dividido em partes; a soma do versao.json confere o arquivo inteiro.
+  i=1
+  while curl -fsL -o "$t/parte" "$base/programa.tar.zst.$i"; do
+    cat "$t/parte" >>"$t/programa.tar.zst"
+    echo "  parte $i"
+    i=$((i + 1))
   done
+  soma_do_pacote=$(sed -n 's/.*"sha256": *"\([0-9a-f]*\)".*/\1/p' "$t/versao.json")
+  echo "$soma_do_pacote  $t/programa.tar.zst" | sha256sum -c --quiet - ||
+    { echo "O programa chegou incompleto ou diferente. Tente de novo." >&2; exit 1; }
   mkdir -p "$pacote"
   mv "$t/programa.tar.zst" "$t/versao.json" "$pacote/"
 fi
