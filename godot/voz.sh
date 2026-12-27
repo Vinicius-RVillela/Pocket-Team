@@ -15,4 +15,8 @@ if ! echo "$soma  $pasta/$nome.parte" | sha256sum -c --quiet -; then
 fi
 mv "$pasta/$nome.parte" "$pasta/$nome"
 echo "Pronto: o modelo está em $pasta."
-command -v whisper-cli >/dev/null || echo "Falta ainda o programa: sudo pacman -S whisper-cpp"
+if ! command -v whisper-cli >/dev/null; then
+  como="sudo pacman -S whisper-cpp"
+  [ ! -e /etc/debian_version ] || como="compile o whisper.cpp (https://github.com/ggml-org/whisper.cpp)"
+  echo "Falta ainda o programa whisper-cli: $como"
+fi

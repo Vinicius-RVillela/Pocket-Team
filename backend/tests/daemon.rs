@@ -4657,8 +4657,8 @@ fn abre_o_projeto_isolado_e_fecha_sem_sobra() {
     assert_eq!(
         v["sugestoes"],
         json!([
-            "python app.py",
-            "python -m http.server 8000 --bind 127.0.0.1"
+            "python3 app.py",
+            "python3 -m http.server 8000 --bind 127.0.0.1"
         ]),
         "{v}"
     );
@@ -4667,7 +4667,7 @@ fn abre_o_projeto_isolado_e_fecha_sem_sobra() {
             .0
     };
     assert_eq!(comando("a\nb"), 422);
-    assert_eq!(comando("python app.py"), 200);
+    assert_eq!(comando("python3 app.py"), 200);
     let rodar = || d.json("POST", "/v1/projetos/1/rodar", Value::Null).0;
     let ver = || d.ver("/v1/projetos/1/rodar");
     assert_eq!(rodar(), 202);
@@ -4714,7 +4714,7 @@ fn abre_o_projeto_isolado_e_fecha_sem_sobra() {
         (Some(3), true)
     );
     // Fechar o programa, mesmo à força, fecha o projeto.
-    comando("python app.py");
+    comando("python3 app.py");
     for sinal in ["-TERM", "-KILL"] {
         assert_eq!(d.json("POST", "/v1/projetos/1/rodar", Value::Null).0, 202);
         ate("servindo de novo", || {

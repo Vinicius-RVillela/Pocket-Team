@@ -44,8 +44,25 @@ study project.
 
 ## Running it
 
-Developed and tested on **Arch Linux** (KDE Plasma, Wayland). You need Godot 4.8, Rust and
-Claude Code signed in to your account.
+Agents need [Claude Code](https://claude.com/claude-code) signed in to your account. 64-bit only.
+
+### Debian 13, Linux Mint 27 and Ubuntu 26.04
+
+```bash
+sudo apt install git
+git clone https://github.com/Vinicius-RVillela/Pocket-Team.git
+cd Pocket-Team
+./instalar-debian.sh
+```
+
+The installer asks before installing system packages, downloads official Godot 4.8 (checksum
+verified) and the prebuilt app, and adds it to the menu. Tested: clean install and window start on
+Debian 13 and Ubuntu 26.04 (Mint 27's base) in isolated systems with a virtual screen. Not yet
+tested on an installed Mint desktop, with real graphics, sound or Claude sign-in.
+
+### Arch Linux
+
+Where it is developed (KDE Plasma, Wayland). Needs Godot 4.8 and Rust.
 
 ```bash
 git clone https://github.com/Vinicius-RVillela/Pocket-Team.git

@@ -20,6 +20,7 @@ for p in "atualizacoes" "versoes do Pocket Team"; do
 done
 cp abrir.sh "$d/"
 ln -s "instalado/$v" "$d/atual"
-"$d/abrir.sh" --headless --import >/dev/null 2>&1 || true
+"$d/abrir.sh" --headless --import >/dev/null 2>&1 ||
+  echo "Aviso: o Godot não preparou o programa agora. Rode \"$d/abrir.sh\" para ver o motivo." >&2
 sh godot/atalho.sh "$d" godot/arte/icones
 echo "Versão $v instalada em $d"

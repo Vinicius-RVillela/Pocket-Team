@@ -85,13 +85,13 @@ pub fn sugestoes(pasta: &Path) -> Vec<String> {
         }
     }
     if pasta.join("manage.py").is_file() {
-        r.push("python manage.py runserver".into());
+        r.push("python3 manage.py runserver".into());
     }
     for n in ["app.py", "main.py", "server.py", "servidor.py"] {
         let t = texto(n);
         if t.contains("fastapi") || t.contains("FastAPI") {
             r.push(format!(
-                "python -m uvicorn {}:app",
+                "python3 -m uvicorn {}:app",
                 n.trim_end_matches(".py")
             ));
         } else if [
@@ -105,7 +105,7 @@ pub fn sugestoes(pasta: &Path) -> Vec<String> {
         .iter()
         .any(|b| t.contains(b))
         {
-            r.push(format!("python {n}"));
+            r.push(format!("python3 {n}"));
         }
     }
     if pasta.join("index.php").is_file() {
@@ -119,14 +119,14 @@ pub fn sugestoes(pasta: &Path) -> Vec<String> {
         r.push("cargo run".into());
     }
     for (n, c) in [
-        ("index.html", "python -m http.server 8000 --bind 127.0.0.1"),
+        ("index.html", "python3 -m http.server 8000 --bind 127.0.0.1"),
         (
             "public/index.html",
-            "python -m http.server 8000 --bind 127.0.0.1 --directory public",
+            "python3 -m http.server 8000 --bind 127.0.0.1 --directory public",
         ),
         (
             "dist/index.html",
-            "python -m http.server 8000 --bind 127.0.0.1 --directory dist",
+            "python3 -m http.server 8000 --bind 127.0.0.1 --directory dist",
         ),
     ] {
         if pasta.join(n).is_file() {

@@ -30,6 +30,9 @@ const TERMINAIS: &[(&str, &[&str])] = &[
     ("alacritty", &["-e"]),
     ("foot", &[]),
     ("gnome-terminal", &["--wait", "--"]),
+    // As opções abaixo fazem o terminal só terminar quando o comando acaba.
+    ("xfce4-terminal", &["--disable-server", "-x"]),
+    ("mate-terminal", &["--disable-factory", "-x"]),
     ("xterm", &["-e"]),
 ];
 

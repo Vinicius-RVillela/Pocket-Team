@@ -420,7 +420,7 @@ dependencies = [
 
 [[package]]
 name = "equipe-claudio-daemon"
-version = "1.10.2"
+version = "1.11.0"
 dependencies = [
  "axum",
  "base64 0.22.1",

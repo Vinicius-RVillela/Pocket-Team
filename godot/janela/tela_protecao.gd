@@ -2,7 +2,11 @@ class_name TelaProtecao
 extends Dialogo
 ## A segurança do próprio programa: o que está certo e o que falta.
 
-const _COMANDOS := {"antivirus": "sudo pacman -S clamav && sudo freshclam && sudo systemctl enable --now clamav-freshclam", "isolamento": "sudo pacman -S bubblewrap"}
+var _comandos := {
+	# No Debian e no Mint a atualização da lista de vírus já vem ligada.
+	"antivirus": Programa.instalar("clamav && sudo freshclam && sudo systemctl enable --now clamav-freshclam", "clamav clamav-freshclam"),
+	"isolamento": Programa.instalar("bubblewrap", "bubblewrap"),
+}
 var e: Estado
 var _lista := Ui.coluna([], 10)
 var _arrumar: Button
@@ -35,7 +39,7 @@ func _ler(metodo: String) -> void:
 		var cor: Color = {"certo": Ui.VERDE, "atencao": Color("8a5a00")}.get(p.estado, Ui.TOMATE)
 		var c := Ui.coluna([Ui.linha([Ui.bolinha(cor, 6), Ui.paragrafo(p.titulo, 15, Ui.TINTA, 750), Ui.rotulo({"certo": "Certo", "atencao": "Pode melhorar"}.get(p.estado, "Precisa de você"), 14, 700, cor)], 9),
 			Ui.paragrafo(p.detalhe, 14, Ui.SUAVE)], 3)
-		if p.estado != "certo" and _COMANDOS.has(p.chave):
-			var comando: String = _COMANDOS[p.chave]
+		if p.estado != "certo" and _comandos.has(p.chave):
+			var comando: String = _comandos[p.chave]
 			c.add_child(Ui.linha([Ui.texto_livre(comando, 13, Ui.TINTA, 0), Ui.botao("Copiar", func() -> void: DisplayServer.clipboard_set(comando), "Leve", "Copiar o comando, para você rodar no terminal")]))
 		_lista.add_child(TelaDaSala.quadradinho(c, Ui.LILAS if p.estado == "certo" else Color("fdeeb8")))

@@ -297,6 +297,17 @@ fn programa(palavras: &[String]) -> String {
                 format!("consulta os programas instalados{em}.")
             }
         }
+        "apt" | "apt-get" | "aptitude" => {
+            let tem = |v: &[&str]| resto.iter().any(|x| v.iter().any(|y| x == y));
+            if tem(&["remove", "purge", "autoremove", "autopurge"]) {
+                format!("REMOVE programas do sistema{em}.")
+            } else if tem(&["install", "reinstall", "upgrade", "full-upgrade", "dist-upgrade"]) {
+                format!("instala ou atualiza programas do sistema{em}.")
+            } else {
+                format!("consulta os programas do sistema{em}.")
+            }
+        }
+        "dpkg" => format!("mexe nos pacotes do sistema{em}."),
         "flatpak" => format!("mexe em programas Flatpak{em}."),
         "systemctl" => format!("liga, desliga ou consulta serviços do sistema{em}."),
         "rsync" => format!("copia ou sincroniza pastas, inclusive para outro computador{em}."),

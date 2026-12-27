@@ -20,6 +20,8 @@ const ESCRITA: u64 = 12 << 30;
 /// O que os leitores precisam ver do sistema, além de `/usr`.
 const DO_SISTEMA: &[&str] = &[
     "/etc/fonts",
+    // Debian e Mint escolhem várias bibliotecas e programas por aqui.
+    "/etc/alternatives",
     "/etc/ld.so.cache",
     "/etc/clamav",
     "/var/lib/clamav",
@@ -67,6 +69,15 @@ pub fn tem(programa: &str) -> bool {
     achar(programa).is_some()
 }
 
+/// O comando para instalar, conforme a distribuição: os pacotes mudam de nome.
+pub fn como_instalar(arch: &str, debian: &str) -> String {
+    if Path::new("/etc/debian_version").exists() {
+        format!("sudo apt install {debian}")
+    } else {
+        format!("sudo pacman -S {arch}")
+    }
+}
+
 /// O programa, vendo só os arquivos de `le` e escrevendo só na pasta `escreve`.
 pub fn comando(
     programa: &str,
@@ -90,7 +101,7 @@ pub fn comando(
             "usr/lib",
             "/lib",
             "--symlink",
-            "usr/lib",
+            "usr/lib64",
             "/lib64",
         ])
         .args(["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp"]);

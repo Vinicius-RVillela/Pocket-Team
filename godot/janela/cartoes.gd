@@ -262,7 +262,7 @@ static func ferramentas(e: Estado, pebolim := Callable()) -> Dialogo:
 static func preparar_voz(e: Estado) -> Dialogo:
 	var d := Dialogo.new("Falar em vez de digitar", 560)
 	d.corpo.add_child(Ui.paragrafo("Segure o microfone, fale e solte: o texto aparece no campo para você conferir antes de enviar. Tudo acontece neste computador, e o áudio é apagado em seguida."))
-	var faltam := [["gravador", "Falta o gravador do sistema:", "sudo pacman -S pipewire-audio"], ["programa", "Falta o programa que entende a fala:", "sudo pacman -S whisper-cpp"],
+	var faltam := [["gravador", "Falta o gravador do sistema:", Programa.instalar("pipewire-audio", "pipewire-bin")], ["programa", "Falta o programa que entende a fala:", "sudo pacman -S whisper-cpp"],
 		["modelo", "Falta o arquivo com o que ele sabe de português (190 MB):", ProjectSettings.globalize_path("res://voz.sh")]]
 	for f: Array in faltam:
 		if e.voz.get(f[0], false):

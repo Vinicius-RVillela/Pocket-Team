@@ -1,10 +1,10 @@
 # Pocket Team
 
-![Versão 1.10.2](https://img.shields.io/badge/vers%C3%A3o-1.10.2-2E7D32)
+![Versão 1.11.0](https://img.shields.io/badge/vers%C3%A3o-1.11.0-2E7D32)
 ![Rust](https://img.shields.io/badge/Rust-motor-000000)
 ![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478CBF)
 ![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B)
-![Linux](https://img.shields.io/badge/Linux-KDE%20%2F%20Wayland-1793D1)
+![Linux](https://img.shields.io/badge/Linux-Arch%20%7C%20Debian%20%7C%20Mint-1793D1)
 [![Licença Apache 2.0](https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-blue)](LICENSE)
 
 **Uma equipe de agentes de IA que trabalha numa sala 3D, no seu computador.** Você pede em
@@ -118,12 +118,33 @@ Celular (Flutter) ──HTTPS pelo Wi-Fi, certificado fixado──────�
 
 ## Como rodar
 
-Desenvolvido e testado no **Arch Linux** (KDE Plasma, Wayland). Precisa de:
+Nos três casos os agentes precisam do [Claude Code](https://claude.com/claude-code) instalado e com
+a sua conta conectada. Computadores de 64 bits (x86_64).
 
-- [Godot 4.8](https://godotengine.org) (do sistema ou Flatpak);
-- [Rust](https://rustup.rs) para compilar o motor;
-- [Claude Code](https://claude.com/claude-code) instalado e com a sua conta conectada;
-- opcionais: `qrencode` (QR do pareamento) e Flutter (aplicativo de celular).
+### Debian 13, Linux Mint 27 e Ubuntu 26.04
+
+```bash
+sudo apt install git
+git clone https://github.com/Vinicius-RVillela/Pocket-Team.git
+cd Pocket-Team
+./instalar-debian.sh
+```
+
+O instalador mostra os pacotes que faltam e pergunta antes de instalar, baixa o Godot 4.8 oficial
+(conferindo a soma) e o programa já compilado da [última versão](https://github.com/Vinicius-RVillela/Pocket-Team/releases),
+e põe o Pocket Team no menu. Rode como o seu usuário, sem `sudo`.
+
+**O que foi testado e o que não foi:** instalação do zero e abertura da janela no Debian 13 e no
+Ubuntu 26.04 (a base do Mint 27), em sistemas isolados e com tela virtual. Ainda não foi testado
+num computador com o Mint instalado, com placa de vídeo, som ou login do Claude de verdade.
+Versões anteriores (Mint 22, Debian 12) não são atendidas. O Firefox controlado pelos agentes
+precisa do [geckodriver](https://github.com/mozilla/geckodriver/releases), que não vem no `apt`;
+no Debian, a voz também precisa do [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
+
+### Arch Linux
+
+Onde o programa é desenvolvido (KDE Plasma, Wayland). Precisa do [Godot 4.8](https://godotengine.org)
+e do [Rust](https://rustup.rs); `qrencode` e Flutter são opcionais.
 
 ```bash
 git clone https://github.com/Vinicius-RVillela/Pocket-Team.git
@@ -152,7 +173,7 @@ backend/    motor em Rust (src) e testes (tests)
 godot/      janela e sala 3D: nucleo (dados), janela (telas), sala (3D), testes
 celular/    aplicativo Android em Flutter
 docs/       imagens deste README
-*.sh        abrir, empacotar e instalar
+*.sh        abrir, empacotar e instalar (instalar-debian.sh para Debian e Mint)
 ```
 
 ## Roadmap

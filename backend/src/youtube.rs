@@ -83,7 +83,8 @@ impl Motor {
             return Err(Erro::invalido("Cole o endereço de um vídeo do YouTube."));
         }
         let programa = voz::programa("EQUIPE_CLAUDIO_YTDLP", "yt-dlp").ok_or_else(|| {
-            Erro::conflito("Falta o programa yt-dlp. Instale com: sudo pacman -S yt-dlp")
+            let como = crate::leitor::como_instalar("yt-dlp", "yt-dlp");
+            Erro::conflito(format!("Falta o programa yt-dlp. Instale com: {como}"))
         })?;
         static VEZ: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
         let _vez = VEZ.lock().await;

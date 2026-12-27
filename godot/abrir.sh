@@ -38,11 +38,20 @@ if [ -n "${EQUIPE_CLAUDIO_RAIZ:-}" ] && [ -n "${EQUIPE_CLAUDIO_VERSAO:-}" ] && [
     sh "$aqui/atalho.sh" "$EQUIPE_CLAUDIO_RAIZ" "$aqui/arte/icones" >/dev/null 2>&1 && echo "$EQUIPE_CLAUDIO_VERSAO" >"$marca" || true
   fi
 fi
-g=${GODOT:-$(command -v godot || true)}
+# O Godot que o instalador do Debian e do Mint baixa vem antes: o do sistema pode ser outra versão.
+g=${GODOT:-}
+proprio=${XDG_DATA_HOME:-$HOME/.local/share}/pocket-team-godot/godot
+[ -n "$g" ] || [ ! -x "$proprio" ] || g=$proprio
+[ -n "$g" ] || g=$(command -v godot || true)
 for f in "$HOME/.local/share/flatpak" /var/lib/flatpak; do
   [ -n "$g" ] || { b=$f/app/org.godotengine.Godot/current/active/files/bin/godot-bin; [ -x "$b" ] && g=$b; } || true
 done
-[ -n "$g" ] || { echo "Falta o Godot 4.8: sudo pacman -S godot" >&2; exit 1; }
+if [ -z "$g" ]; then
+  como="sudo pacman -S godot"
+  [ ! -e /etc/debian_version ] || como="rode ./instalar-debian.sh"
+  echo "Falta o Godot 4.8: $como" >&2
+  exit 1
+fi
 [ -d "$aqui/.godot" ] || "$g" --headless --path "$aqui" --import >/dev/null 2>&1
 # "Gráficos Ultra", nas Configurações: Forward+ na NVIDIA, só com o notebook na tomada.
 ultra=

@@ -597,7 +597,7 @@ pub fn sugestoes(pasta: &Path) -> Vec<&'static str> {
         "setup.py",
         "requirements.txt",
     ];
-    por(python.iter().any(|n| tem(n)), "python -m pytest -q");
+    por(python.iter().any(|n| tem(n)), "python3 -m pytest -q");
     por(
         diz("Makefile", "\ntest:") || diz("Makefile", "\ntest "),
         "make test",

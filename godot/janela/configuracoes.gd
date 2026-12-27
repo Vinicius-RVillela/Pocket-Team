@@ -366,7 +366,7 @@ func _aba_atalhos() -> Control:
 			_refazer(_aba), "Leve")
 	volta.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	c.add_child(volta)
-	c.add_child(Ui.paragrafo("O atalho que chama o programa de qualquer lugar é do KDE: troque em Configurações do sistema, Atalhos.", 13, Ui.SUAVE))
+	c.add_child(Ui.paragrafo("O atalho Meta+Alt+F, que chama o programa de qualquer lugar, é do KDE. Em outros ambientes, crie um atalho para o comando abrir.sh --falar.", 13, Ui.SUAVE))
 	var ritmos := Ui.fluxo([])
 	for par: Array in [["Muitas", "muito"], ["Normal", "normal"], ["Poucas", "pouco"], ["Nunca", "nunca"]]:
 		ritmos.add_child(TelaUso._opcao(ritmos, par[0], e.pref("cafe", "normal") == par[1], "c", func() -> void: _pref({"cafe": par[1]})))

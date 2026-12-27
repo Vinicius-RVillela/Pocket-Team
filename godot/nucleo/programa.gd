@@ -24,6 +24,13 @@ class Resposta:
 		return erro.is_empty()
 
 
+## O comando para instalar, conforme a distribuição: os pacotes mudam de nome.
+static func instalar(arch: String, debian: String) -> String:
+	if FileAccess.file_exists("/etc/debian_version"):
+		return "sudo apt install " + debian
+	return "sudo pacman -S " + arch
+
+
 static func _pasta() -> String:
 	var p := OS.get_environment("EQUIPE_CLAUDIO_RUNTIME_DIR")
 	return p if p else OS.get_environment("XDG_RUNTIME_DIR") + "/equipe-claudio"
