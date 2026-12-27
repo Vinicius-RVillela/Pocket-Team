@@ -118,7 +118,7 @@ Celular (Flutter) ──HTTPS pelo Wi-Fi, certificado fixado──────�
 
 ## Como rodar
 
-Nos três casos os agentes precisam do [Claude Code](https://claude.com/claude-code) instalado e com
+Em qualquer dos sistemas, os agentes precisam do [Claude Code](https://claude.com/claude-code) instalado e com
 a sua conta conectada. Computadores de 64 bits (x86_64).
 
 ### Debian 13, Linux Mint 27 e Ubuntu 26.04
@@ -132,11 +132,16 @@ cd Pocket-Team
 
 O instalador mostra os pacotes que faltam e pergunta antes de instalar, baixa o Godot 4.8 oficial
 (conferindo a soma) e o programa já compilado da [última versão](https://github.com/Vinicius-RVillela/Pocket-Team/releases),
-e põe o Pocket Team no menu. Rode como o seu usuário, sem `sudo`.
+e põe o Pocket Team no menu. Rode como o seu usuário, sem `sudo` na frente.
+
+Se o seu usuário do Debian não tem `sudo`, instale antes, como administrador (`su -`), os pacotes
+que o instalador lista, e rode o instalador de novo como o seu usuário.
 
 **O que foi testado e o que não foi:** instalação do zero e abertura da janela no Debian 13 e no
-Ubuntu 26.04 (a base do Mint 27), em sistemas isolados e com tela virtual. Ainda não foi testado
-num computador com o Mint instalado, com placa de vídeo, som ou login do Claude de verdade.
+Ubuntu 26.04 (a base do Mint 27), em sistemas isolados, com tela virtual e placa de vídeo AMD.
+Ainda não foi testado num computador com o Mint instalado, com placa NVIDIA ou Intel, com som ou
+com o login do Claude. O isolamento (bubblewrap) também não foi testado sob o AppArmor do Ubuntu
+e do Mint; o instalador confere e avisa se ele não funcionar.
 Versões anteriores (Mint 22, Debian 12) não são atendidas. O Firefox controlado pelos agentes
 precisa do [geckodriver](https://github.com/mozilla/geckodriver/releases), que não vem no `apt`;
 no Debian, a voz também precisa do [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
@@ -182,7 +187,7 @@ docs/       imagens deste README
   medidos no computador, com um celular simulado.
 - O celular funciona pelo Wi-Fi; por Bluetooth só há um teste de ida e volta.
 - A versão para Windows ainda não está neste repositório.
-- Integração contínua (GitHub Actions) e pacotes prontos para baixar.
+- Integração contínua (GitHub Actions).
 
 ## Créditos de arte
 

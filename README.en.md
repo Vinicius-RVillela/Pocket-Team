@@ -58,7 +58,14 @@ cd Pocket-Team
 The installer asks before installing system packages, downloads official Godot 4.8 (checksum
 verified) and the prebuilt app, and adds it to the menu. Tested: clean install and window start on
 Debian 13 and Ubuntu 26.04 (Mint 27's base) in isolated systems with a virtual screen. Not yet
-tested on an installed Mint desktop, with real graphics, sound or Claude sign-in.
+tested on an installed Mint desktop, on NVIDIA or Intel graphics (AMD was used), with sound or
+Claude sign-in. The bubblewrap sandbox was not tested under the Ubuntu/Mint AppArmor policy; the
+installer checks it and warns. Mint 22 and Debian 12 are not supported. Agent-controlled Firefox
+needs [geckodriver](https://github.com/mozilla/geckodriver/releases), and voice input on Debian
+needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
+
+If your Debian user has no `sudo`, install the listed packages as root (`su -`) first, then run the
+installer again as your user.
 
 ### Arch Linux
 
