@@ -19,6 +19,22 @@ trabalhando, no notebook ou pelo celular.
 
 > As imagens usam dados de teste, geradas pelos roteiros do próprio projeto.
 
+## Sumário
+
+- [Como este projeto foi feito](#como-este-projeto-foi-feito)
+- [O que o projeto mostra](#o-que-o-projeto-mostra)
+- [O que ele faz](#o-que-ele-faz)
+- [Linguagens e tecnologias](#linguagens-e-tecnologias)
+- [Como funciona](#como-funciona)
+- [Decisões técnicas](#decisões-técnicas)
+- [Como rodar](#como-rodar)
+- [Testes](#testes)
+- [Estrutura](#estrutura)
+- [Roadmap](#roadmap)
+- [Créditos de arte](#créditos-de-arte)
+- [Autor](#autor)
+- [Licença](#licença)
+
 ## Como este projeto foi feito
 
 **O Pocket Team foi programado inteiramente por inteligência artificial**
@@ -32,6 +48,17 @@ texto, uma sala em que se vê quem está fazendo o quê, quanto está gastando e
 permissão. Também é um projeto de estudo, para eu aprender como um programa desse tamanho se
 organiza.
 
+## O que o projeto mostra
+
+Para quem quer conferir no código:
+
+| Tema | O que foi feito | Onde ver |
+|---|---|---|
+| **Segurança local** | O motor atende só neste computador, com token novo a cada abertura | `backend/src/main.rs`, `backend/src/api.rs` |
+| **Acesso pelo celular** | HTTPS com certificado fixado, pareamento por código de uma vez e lista fechada do que dá para pedir | `backend/src/celular.rs` |
+| **Vídeo ao vivo** | Só o quadro mais novo fica na memória; quem atrasa pula para ele, e quem some da rede deixa de contar | `backend/src/camera.rs` |
+| **Testes** | Mais de 220 testes do motor, com um Claude simulado, e roteiros que dirigem a janela | `backend/tests/`, `godot/testes/` |
+
 ## O que ele faz
 
 | Área | O que tem |
@@ -44,7 +71,7 @@ organiza.
 | **Celular (Android)** | Pelo Wi-Fi: equipe, arquivos mudados, gasto, pedidos com anexo, ajustes e a câmera ao vivo |
 | **Ferramentas** | Planilhas e PDF, busca, transcrição de áudio e vídeo, memória em cofre do Obsidian, pedidos pelo WhatsApp Web |
 
-A lista completa, versão por versão, está no [CHANGELOG](CHANGELOG.md).
+A lista completa, do mais novo para o mais antigo, está no [CHANGELOG](CHANGELOG.md).
 
 | | |
 |---|---|
@@ -78,6 +105,17 @@ Celular (Flutter) ──HTTPS pelo Wi-Fi, certificado fixado──────�
 4. A mini câmera só filma enquanto alguém assiste. A janela manda os quadros ao motor, que
    guarda só o mais novo e repassa ao celular. Nada é gravado.
 
+## Decisões técnicas
+
+- **Motor separado da janela.** As regras, a fila e o banco ficam no motor em Rust; a janela em
+  Godot só mostra e pede. Assim o motor é testado sem abrir tela nenhuma.
+- **O celular não tem a mesma porta da janela.** É outro servidor, desligado de fábrica, em que
+  só existe o que está na lista. Contas, cofres e permissões ficam só no computador.
+- **A câmera filma a sala, não a tela.** É uma segunda câmera dentro da sala 3D: conversas,
+  menus e outros programas nunca entram no vídeo.
+- **Filmar só quando alguém vê.** Sem espectador, o custo é zero; com espectador, a janela roda
+  a 50 quadros e a câmera pega um sim, um não, para dar 25 certos.
+
 ## Como rodar
 
 Desenvolvido e testado no **Arch Linux** (KDE Plasma, Wayland). Precisa de:
@@ -107,12 +145,23 @@ cd celular && flutter test
 
 Os testes usam pastas temporárias e IAs de mentira: não gastam dinheiro nem tocam nos seus dados.
 
-## O que ainda falta
+## Estrutura
+
+```
+backend/    motor em Rust (src) e testes (tests)
+godot/      janela e sala 3D: nucleo (dados), janela (telas), sala (3D), testes
+celular/    aplicativo Android em Flutter
+docs/       imagens deste README
+*.sh        abrir, empacotar e instalar
+```
+
+## Roadmap
 
 - A câmera no celular ainda não foi testada em aparelho; os 25 quadros por segundo foram
   medidos no computador, com um celular simulado.
 - O celular funciona pelo Wi-Fi; por Bluetooth só há um teste de ida e volta.
 - A versão para Windows ainda não está neste repositório.
+- Integração contínua (GitHub Actions) e pacotes prontos para baixar.
 
 ## Créditos de arte
 

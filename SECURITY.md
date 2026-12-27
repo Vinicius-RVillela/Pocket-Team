@@ -18,5 +18,5 @@ ela foi feita para a rede de casa. Com "Acesso a tudo" ligado, os agentes têm o
 
 ## Relatar um problema
 
-Abra uma *issue* privada em **Security > Report a vulnerability** neste repositório, sem publicar
-detalhes que permitam abusar da falha.
+Abra uma [issue](https://github.com/Vinicius-RVillela/Pocket-Team/issues) pedindo contato, **sem
+publicar os detalhes** que permitam abusar da falha.
