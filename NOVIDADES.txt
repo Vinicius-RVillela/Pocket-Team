@@ -1,3 +1,4 @@
+Proteção do programa: avisa quando o isolamento está instalado mas o sistema não deixa ele funcionar
 Roda também no Debian 13, no Linux Mint 27 e no Ubuntu 26.04, com o instalar-debian.sh
 No Debian e no Mint: aviso quando um agente quer instalar ou remover programas com apt ou dpkg
 • Mini câmera na sala: clique nela para ver ao vivo; no celular, o botão Câmera mostra os agentes trabalhando, com nome e tarefa, zoom, acompanhar e tela cheia

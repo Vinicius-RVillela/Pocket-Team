@@ -124,6 +124,11 @@ pub fn conferir(con: &Connection, dados: &Path) -> Resultado<Vec<Ponto>> {
     if !leitor::tem("bwrap") {
         p.estado = "perigo";
         p.detalhe = "Falta o bubblewrap: sem ele o programa não abre arquivos de fora.".into();
+    } else if !leitor::isolamento_funciona() {
+        // Outra chave: a tela não oferece instalar o que já está instalado.
+        p.chave = "isolamento_bloqueado";
+        p.estado = "perigo";
+        p.detalhe = "O bubblewrap está instalado, mas o sistema não deixa ele isolar (no Ubuntu e no Mint, costuma ser a regra do AppArmor). Por segurança, o programa não abre arquivos de fora.".into();
     }
     l.push(p);
 

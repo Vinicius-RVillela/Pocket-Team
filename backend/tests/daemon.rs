@@ -92,6 +92,14 @@ fn comando(pasta: &Path) -> Command {
         )
         .env("EQUIPE_CLAUDIO_FIREFOX_OCULTO", "1")
         .stderr(Stdio::piped());
+    // Programas de mentira que passam na frente dos do sistema.
+    if pasta.join("caminho").is_dir() {
+        let antes = std::env::var("PATH").unwrap_or_default();
+        c.env(
+            "PATH",
+            format!("{}:{antes}", pasta.join("caminho").display()),
+        );
+    }
     if let Ok(s) = fs::read_to_string(pasta.join("espera")) {
         c.env("EQUIPE_CLAUDIO_ESPERA_GRATUITOS_S", s);
     }
@@ -7061,6 +7069,36 @@ fn ronda_acha_e_arruma_o_que_esta_aberto() {
     assert_eq!(estado(&v, "regras"), "certo");
     let modo = fs::metadata(&banco).unwrap().permissions().mode();
     assert_eq!(modo & 0o777, 0o600);
+    assert!(d.sinal("-TERM"));
+}
+
+#[test]
+fn isolamento_bloqueado_nao_aparece_como_certo() {
+    let mut d = Daemon::iniciar("bloqueado");
+    let ponto = |d: &Daemon| {
+        let v = d.ver("/v1/protecao");
+        let todos = v.as_array().unwrap();
+        let p = todos
+            .iter()
+            .find(|p| p["chave"].as_str().unwrap().starts_with("isolamento"));
+        p.unwrap().clone()
+    };
+    assert_eq!(ponto(&d)["estado"], "certo");
+    // Um bwrap que existe e é recusado, como quando o AppArmor barra.
+    assert!(d.sinal("-TERM"));
+    let pasta = d.pasta.clone();
+    drop(d);
+    let falso = pasta.join("caminho/bwrap");
+    fs::create_dir(pasta.join("caminho")).unwrap();
+    fs::write(&falso, "#!/bin/sh\nexit 1\n").unwrap();
+    fs::set_permissions(&falso, fs::Permissions::from_mode(0o755)).unwrap();
+    let mut d = Daemon::iniciar_em(pasta);
+    let p = ponto(&d);
+    assert_eq!(
+        (&p["chave"], &p["estado"]),
+        (&json!("isolamento_bloqueado"), &json!("perigo")),
+        "{p}"
+    );
     assert!(d.sinal("-TERM"));
 }
 

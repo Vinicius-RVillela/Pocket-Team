@@ -1,6 +1,6 @@
 # Pocket Team
 
-![Versão 1.11.0](https://img.shields.io/badge/vers%C3%A3o-1.11.0-2E7D32)
+![Versão 1.11.1](https://img.shields.io/badge/vers%C3%A3o-1.11.1-2E7D32)
 ![Rust](https://img.shields.io/badge/Rust-motor-000000)
 ![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478CBF)
 ![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B)

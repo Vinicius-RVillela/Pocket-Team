@@ -301,7 +301,13 @@ fn programa(palavras: &[String]) -> String {
             let tem = |v: &[&str]| resto.iter().any(|x| v.iter().any(|y| x == y));
             if tem(&["remove", "purge", "autoremove", "autopurge"]) {
                 format!("REMOVE programas do sistema{em}.")
-            } else if tem(&["install", "reinstall", "upgrade", "full-upgrade", "dist-upgrade"]) {
+            } else if tem(&[
+                "install",
+                "reinstall",
+                "upgrade",
+                "full-upgrade",
+                "dist-upgrade",
+            ]) {
                 format!("instala ou atualiza programas do sistema{em}.")
             } else {
                 format!("consulta os programas do sistema{em}.")

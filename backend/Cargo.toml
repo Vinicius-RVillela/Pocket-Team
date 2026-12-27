@@ -1,6 +1,6 @@
 [package]
 name = "equipe-claudio-daemon"
-version = "1.11.0"
+version = "1.11.1"
 edition = "2024"
 rust-version = "1.89"
 description = "Back-end local do Pocket Team"

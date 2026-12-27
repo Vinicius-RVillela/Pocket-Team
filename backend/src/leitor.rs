@@ -69,6 +69,17 @@ pub fn tem(programa: &str) -> bool {
     achar(programa).is_some()
 }
 
+/// Se o isolamento abre mesmo um programa. Estar instalado não basta: o sistema pode proibir
+/// (AppArmor no Ubuntu e no Mint), e a tela Proteção não pode dizer que está certo.
+pub fn isolamento_funciona() -> bool {
+    let Ok(t) = Temporaria::nova() else {
+        return false;
+    };
+    // O mesmo comando que abre os arquivos de verdade, com um programa que só sai.
+    comando("true", &[], &t.0, false)
+        .is_ok_and(|mut c| c.as_std_mut().status().is_ok_and(|s| s.success()))
+}
+
 /// O comando para instalar, conforme a distribuição: os pacotes mudam de nome.
 pub fn como_instalar(arch: &str, debian: &str) -> String {
     if Path::new("/etc/debian_version").exists() {
