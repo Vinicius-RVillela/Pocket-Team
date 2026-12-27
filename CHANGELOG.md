@@ -1,0 +1,75 @@
+# Novidades
+
+- Mini câmera na sala: clique nela para ver ao vivo; no celular, o botão Câmera mostra os agentes trabalhando, com nome e tarefa, zoom, acompanhar e tela cheia
+- Aplicativo Android, pelo Wi-Fi: equipe, arquivos mudados, gasto, pedidos com anexo e ajustes (Ferramentas > Celular; vem desligado)
+- Segundo andar com escada: quatro tamanhos, paredes, móveis e computadores (Editar sala > Andar de cima)
+- Porta lá em cima, que só você abre e fecha: fechada, quem está lá não desce e trabalha lá mesmo
+- Agente Professor: em Resumo, "Explicar para mim"
+- Transcrever áudio e vídeo (texto e legenda) e resumir vídeo do YouTube
+- Dominó nos jogos, carinho no bicho e girar móveis
+- Temas novos: cafeteria, biblioteca, laboratório e praia
+- Aviso antes de missão que gasta muito, sugestão de modelo mais leve e "o que os agentes podem acessar"
+- Permitir ou negar pela notificação (só comandos comuns) e, na mesa, o que cada agente está fazendo
+- Arraste os móveis em Editar sala
+- Xadrez nos jogos da pausa; vencer libera 5 peças de vestir e 5 móveis
+- Gatos e cachorros novos, andando e pulando
+- Ultra com reflexo mais nítido, bolas que rolam e plantas que balançam
+- Gráficos Baixa (100 quadros), Média (70) ou Ultra (60)
+- Botão ? nas telas, busca nas Configurações, letras maiores e modo simples
+- Botão direito num boneco abre o que dá para fazer com ele
+- Quanto o agente costuma levar, e passar o trabalho para outro sem parar a missão
+- Editar células de planilha (XLSX e CSV) e montar PDF: girar, tirar, juntar e carimbar páginas
+- Toca-fitas com lista de músicas, aleatório, repetir e rádios grátis
+- Cinco jogos contra o computador: velha, quatro em linha, damas, memória e batalha naval
+- TV na sala: o que os agentes mexeram, o que fazem agora e o que ainda falta mexer
+- Relatório da semana, em Resumo
+- Sala maior, com mais espaço entre as mesas
+- Toca-fitas: músicas do computador, e controle do YouTube ou Spotify abertos no Chrome
+- Escolha o bicho da sala (dois gatos, dois cachorros) e dê um nome, em Editar sala > Aparência
+- Gire a câmera em volta da sala com o botão direito; quem é seguido fica em foco
+- Rostos que mostram cansaço, dúvida e concentração, e bonecos com mais detalhes
+- Chuva no vidro, poças na varanda, cortinas ao vento e as estações do ano pelo calendário do computador
+- Solte PDF, planilha ou imagem na conversa de um agente
+- Atalhos do teclado trocáveis e frequência do café (ou nunca), em Configurações
+- Botão Parar tudo (ou Ctrl+ponto): para agentes, testes e projetos rodando
+- No pedido de permissão, o que o comando faz, explicado em português
+- Comando pocket no terminal, "Mandar para a equipe" no Dolphin e widget do painel
+- Tradução inglês e português no que você escreve (EN/PT) e nas respostas
+- Ouvir as respostas, com uma voz por agente (depois de instalar as vozes com vozes.sh)
+- Pausa para o café: depois de muito trabalho, o agente pergunta se pode descansar ou passar para um colega
+- Botão Atualizar o programa no menu
+- Luz, sombras, cores, reflexos e movimento melhores, e modo Ultra para a placa NVIDIA
+- Salvar e sair, em Configurações: a equipe pausa e guarda o que fazia; na volta, escreva voltei para ela continuar
+- Botão laranja: acesso a tudo da máquina e permitido criar e modificar tudo. Vem desligado; senhas e logins é você que digita, e os agentes avisam
+- Pedidos pelo WhatsApp Web, no Firefox ou no Chrome, em Configurações > Avisos e voz
+- Mais modelos grátis na nuvem: Groq e Google, cada um com a sua chave; no limite de um, outro assume
+- Arraste um arquivo para a caixa de falar, ou use Anexar
+- Modo foco: esconde a sala e deixa só a conversa, gastando menos
+- Quadro negro: clique para deixar um recado, e veja quantos pedidos grátis restam hoje
+- Antes da missão, quanto ela costuma gastar do limite
+- Modelos grátis no limite: outro assume, o pedido espera a cota e continua sozinho
+- Quadro negro na sala avisa quando a cota grátis acaba
+- Meta+Alt+F chama a equipe de qualquer tela
+- Um gato na sala: passeia, dorme com chuva e pula quando chega entrega
+- Botão Procurar senhas na revisão de segurança
+- Prévia de post para Instagram, Facebook e TikTok
+- Ver o site do projeto dentro do programa
+- Passar o trabalho a um colega com um resumo da conversa
+- Estrelas nas respostas e missões; o agente aprende o seu gosto quando você pedir
+- Decisões da sala com o motivo, em Ferramentas
+- Agente estagiário, de uniforme verde, com prova feita pelo coordenador
+- Decorar a sala ganhou a aba Paredes e piso: puxe as paredes com setas e aumente a sala para todos os lados
+- Desenhe cômodos quadrados ou de qualquer formato, com cantos em diagonal, e tire quando quiser
+- Pinte cada parede e cada quadrado do piso, com voltar um passo e refazer
+- Da 1.2.0: botão roxo na sala: importe uma skill em .md, pasta ou .zip, ou peça para o Claude escrever uma
+- Arraste a foto de cada agente até a skill que ele vai usar, e desative uma skill sem perder quem a usava
+- As skills entram na cópia de segurança
+- Corrigido: o cofre do Obsidian agora espera a gravação das notas terminar antes de trancar
+- Agora o programa se chama Pocket Team, com ícone novo. A pasta e o atalho do menu mudam de nome sozinhos na primeira abertura
+- Contas de IA: conecte ChatGPT, Gemini, Grok e Muse pela página oficial de cada um, em Configurações
+- As quatro viram agentes da equipe: leem a pasta da sala e entregam textos, sem mudar arquivos nem rodar comandos
+- Agente do Muse com dois bonecos: um fantasma que flutua ou uma menina de mechas claras e olhos verdes
+- Da 1.0.9: detetive de arquivos, lixeira, varanda, tutorial, texto copiado e proteção do programa
+- Da 1.0.8: quadro de ideias, mapa da memória, salas ao vivo, clima e campeonato de pebolim
+- Da 1.0.7: menu do programa, até 5 salas, decoração, dia e noite, e um cofre do Obsidian por sala
+- Da 1.0.6: equipe de até 10 pessoas e 28 profissões

@@ -1,0 +1,7 @@
+O programa procura versões novas aqui.
+
+Cada versão é uma pasta com o número dela (1.0.1, 1.0.2...) e dois arquivos dentro:
+versao.json e programa.tar.zst. Copie a pasta inteira, sem mudar nada, e clique em
+Configurações > Procurar atualizações.
+
+Use só versões que você ou alguém de confiança fez.

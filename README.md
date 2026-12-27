@@ -1,0 +1,137 @@
+# Pocket Team
+
+![Versão 1.10.2](https://img.shields.io/badge/vers%C3%A3o-1.10.2-2E7D32)
+![Rust](https://img.shields.io/badge/Rust-motor-000000)
+![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478CBF)
+![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B)
+![Linux](https://img.shields.io/badge/Linux-KDE%20%2F%20Wayland-1793D1)
+[![Licença Apache 2.0](https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-blue)](LICENSE)
+
+**Uma equipe de agentes de IA que trabalha numa sala 3D, no seu computador.** Você pede em
+português, os agentes dividem o serviço, e dá para ver cada um andando, sentando à mesa e
+trabalhando, no notebook ou pelo celular.
+
+*Read in English: [README.en.md](README.en.md).*
+
+<p align="center">
+  <img src="docs/imagens/sala.png" alt="A sala do Pocket Team, com os agentes e a prévia da mini câmera" width="900">
+</p>
+
+> As imagens usam dados de teste, geradas pelos roteiros do próprio projeto.
+
+## Como este projeto foi feito
+
+**O Pocket Team foi programado inteiramente por inteligência artificial**
+([Claude Code](https://claude.com/claude-code), da Anthropic), para poupar tempo.
+**Quem dirige é uma pessoa:** o que fazer, por que fazer e como deve funcionar foram decisões
+minhas, assim como as prioridades, os testes no meu notebook e no meu celular e a aprovação
+de cada entrega.
+
+A intenção é ter um jeito visual e fácil de usar agentes de IA: em vez de um terminal cheio de
+texto, uma sala em que se vê quem está fazendo o quê, quanto está gastando e quando precisa de
+permissão. Também é um projeto de estudo, para eu aprender como um programa desse tamanho se
+organiza.
+
+## O que ele faz
+
+| Área | O que tem |
+|---|---|
+| **Equipe** | Agentes com nome, profissão e roupa; missões em que um coordenador divide o pedido; reuniões, debates e revisão |
+| **IAs** | Claude Code da sua conta, modelos gratuitos na nuvem (com troca automática no limite) e, se quiser, ChatGPT, Gemini, Grok e Muse |
+| **Controle** | Pedido de permissão antes de ação perigosa, gasto por agente, desfazer mudanças em arquivos, botão "Parar tudo" |
+| **Sala 3D** | Móveis, paredes e andar de cima editáveis, dia e noite, clima, bicho de estimação, café e jogos para a pausa |
+| **Mini câmera** | Filma a sala a 25 quadros por segundo; no celular, mostra cada agente com o nome e a tarefa |
+| **Celular (Android)** | Pelo Wi-Fi: equipe, arquivos mudados, gasto, pedidos com anexo, ajustes e a câmera ao vivo |
+| **Ferramentas** | Planilhas e PDF, busca, transcrição de áudio e vídeo, memória em cofre do Obsidian, pedidos pelo WhatsApp Web |
+
+A lista completa, versão por versão, está no [CHANGELOG](CHANGELOG.md).
+
+| | |
+|---|---|
+| ![Menu](docs/imagens/menu.png) | ![Imagem da mini câmera](docs/imagens/mini-camera.png) |
+| **Menu:** salas, cofres e gráficos | **Mini câmera:** o que o celular vê |
+
+## Linguagens e tecnologias
+
+| Parte | Linguagem | Tamanho aproximado | Pasta |
+|---|---|---|---|
+| Motor: fila de tarefas, agentes, permissões, banco | **Rust** (axum, tokio, SQLite) | 40 mil linhas | `backend/` |
+| Janela e sala 3D | **GDScript** (Godot 4.8) e shaders | 26 mil linhas | `godot/` |
+| Aplicativo de celular | **Dart** (Flutter) e um pouco de **Kotlin** | 2 mil linhas | `celular/` |
+| Modelos 3D e sons, gerados por código | **Python** (Blender) | | `godot/modelos/` |
+| Instalação e testes | Shell e Python | | `*.sh`, `godot/testes/` |
+
+## Como funciona
+
+```
+Janela (Godot) ──HTTP e WebSocket, só neste computador──▶ Motor (Rust) ──▶ SQLite
+                                                              │
+                                  Claude Code, modelos gratuitos e outras IAs
+                                                              │
+Celular (Flutter) ──HTTPS pelo Wi-Fi, certificado fixado──────┘
+```
+
+1. A janela abre o motor, que atende só em `127.0.0.1` com um token novo a cada vez.
+2. Um pedido vira tarefas numa fila. Cada agente é uma execução do Claude Code (ou de outra IA)
+   na pasta da sala.
+3. O motor avisa a janela do que cada um está fazendo, e o boneco faz o mesmo na sala.
+4. A mini câmera só filma enquanto alguém assiste. A janela manda os quadros ao motor, que
+   guarda só o mais novo e repassa ao celular. Nada é gravado.
+
+## Como rodar
+
+Desenvolvido e testado no **Arch Linux** (KDE Plasma, Wayland). Precisa de:
+
+- [Godot 4.8](https://godotengine.org) (do sistema ou Flatpak);
+- [Rust](https://rustup.rs) para compilar o motor;
+- [Claude Code](https://claude.com/claude-code) instalado e com a sua conta conectada;
+- opcionais: `qrencode` (QR do pareamento) e Flutter (aplicativo de celular).
+
+```bash
+git clone https://github.com/Vinicius-RVillela/Pocket-Team.git
+cd Pocket-Team
+(cd backend && cargo build --release --target-dir target/final)
+./godot/abrir.sh
+```
+
+**Celular:** compile com `flutter build apk --release` em `celular/`, instale no Android 14 ou
+mais novo, e no computador abra *Ferramentas > Celular* para parear.
+
+## Testes
+
+```bash
+cd backend && cargo test --release --target-dir target/final   # motor, com um Claude simulado
+cd godot && ./testar.sh filmagem                               # um roteiro da janela
+cd celular && flutter test
+```
+
+Os testes usam pastas temporárias e IAs de mentira: não gastam dinheiro nem tocam nos seus dados.
+
+## O que ainda falta
+
+- A câmera no celular ainda não foi testada em aparelho; os 25 quadros por segundo foram
+  medidos no computador, com um celular simulado.
+- O celular funciona pelo Wi-Fi; por Bluetooth só há um teste de ida e volta.
+- A versão para Windows ainda não está neste repositório.
+
+## Créditos de arte
+
+Bonecos, móveis, animações e sons são gerados pelo próprio projeto. Os modelos de terceiros
+publicados aqui são CC0 (Kay Lousberg, Kenney e outros), listados em
+[godot/CREDITOS.md](godot/CREDITOS.md).
+
+## Autor
+
+**Vinícius Ribeiro Villela**, estudante de Ciências da Computação no Centro Universitário
+Fundação de Ensino Octávio Bastos, em São João da Boa Vista (SP); começo o 2º período em 2027.
+
+- LinkedIn: [vinicius-ribeiro-villela](https://www.linkedin.com/in/vinicius-ribeiro-villela-b2364341a/)
+- GitHub: [@Vinicius-RVillela](https://github.com/Vinicius-RVillela)
+
+Dúvidas, sugestões e críticas são bem-vindas nas
+[issues](https://github.com/Vinicius-RVillela/Pocket-Team/issues).
+
+## Licença
+
+Distribuído sob a [Licença Apache 2.0](LICENSE). Quem redistribuir este software, modificado
+ou não, deve manter o aviso do arquivo [NOTICE](NOTICE), com o nome do autor.

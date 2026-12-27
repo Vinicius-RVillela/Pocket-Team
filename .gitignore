@@ -1,0 +1,10 @@
+target/
+build/
+.dart_tool/
+/instalado/
+/atual
+/.atual-novo
+/atualizacoes/*
+/versoes do Pocket Team/*
+/versoes do MY EQUIP IA/*
+!LEIA-ME.txt

@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""pocket: manda um pedido para a equipe sem abrir a janela do Pocket Team.
+
+  pocket "arrume o site"              pede à equipe da sala usada por último
+  pocket --sala Loja "..."            escolhe a sala
+  pocket --agente Ana "..."           fala só com um agente
+  pocket --anexar foto.png conta.pdf  abre o programa com os arquivos anexados, sem enviar
+  pocket --estado                     quem está trabalhando, em JSON
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+
+
+def pasta():
+    p = os.environ.get("EQUIPE_CLAUDIO_RUNTIME_DIR")
+    if p:
+        return p
+    base = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+    return os.path.join(base, "equipe-claudio")
+
+
+class Fechado(Exception):
+    pass
+
+
+def conectar():
+    """Devolve a função que fala com o programa. A chave sai do arquivo, nunca da linha de comando."""
+    try:
+        with open(os.path.join(pasta(), "conexao.json"), encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        raise Fechado
+    # Sem os atalhos de rede do sistema: o programa só atende neste computador.
+    abridor = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+    def pedir(metodo, caminho, corpo=None):
+        q = urllib.request.Request(
+            d["url"] + caminho,
+            method=metodo,
+            headers={"Authorization": "Bearer " + d["token"], "Content-Type": "application/json"},
+            data=None if corpo is None else json.dumps(corpo).encode(),
+        )
+        try:
+            with abridor.open(q, timeout=30) as a:
+                t = a.read()
+                return json.loads(t) if t else None
+        except urllib.error.HTTPError as e:
+            try:
+                raise SystemExit("pocket: " + json.loads(e.read())["erro"]["mensagem"])
+            except (ValueError, KeyError):
+                raise SystemExit(f"pocket: o programa recusou ({e.code})")
+        except OSError:
+            raise Fechado
+
+    return pedir
+
+
+def estado():
+    try:
+        pedir = conectar()
+        salas = pedir("GET", "/v1/salas")
+    except Fechado:
+        return {"aberto": False, "trabalhando": 0, "esperando": 0, "salas": []}
+    return {
+        "aberto": True,
+        "trabalhando": sum(s["trabalhando"] for s in salas),
+        "esperando": sum(s["chamando"] for s in salas),
+        "salas": [
+            {"nome": s["nome"], "trabalhando": s["trabalhando"], "chamando": s["chamando"], "na_fila": s["na_fila"]}
+            for s in salas
+            if not s["guardada"]
+        ],
+    }
+
+
+def escolher(lista, nome, o_que):
+    achados = [x for x in lista if x["nome"].casefold() == nome.casefold()]
+    if not achados:
+        achados = [x for x in lista if nome.casefold() in x["nome"].casefold()]
+    if len(achados) != 1:
+        nomes = ", ".join(x["nome"] for x in lista)
+        raise SystemExit(f"pocket: diga {o_que} exatamente. Há: {nomes}")
+    return achados[0]
+
+
+def anexar(arquivos):
+    caminhos = []
+    for a in arquivos:
+        c = os.path.abspath(a)
+        if not os.path.isfile(c) or "\n" in c:
+            raise SystemExit(f"pocket: não dá para anexar: {a}")
+        caminhos.append(c)
+    p = pasta()
+    os.makedirs(p, mode=0o700, exist_ok=True)
+    with open(os.path.join(p, "anexar"), "a", encoding="utf-8") as f:
+        f.write("".join(c + "\n" for c in caminhos))
+    # Chama a janela para a frente, ou abre o programa.
+    abrir = os.path.join(os.path.dirname(os.path.realpath(__file__)), "abrir.sh")
+    subprocess.Popen([abrir, "--falar"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def mandar(texto, sala, agente):
+    pedir = conectar()
+    salas = [s for s in pedir("GET", "/v1/salas") if not s["guardada"]]
+    if not salas:
+        raise SystemExit("pocket: crie uma sala no programa primeiro.")
+    if sala:
+        s = escolher(salas, sala, "a sala")
+    else:
+        s = max(salas, key=lambda x: x.get("ultima_em") or "")
+    c = f"/v1/projetos/{s['id']}/"
+    equipe = pedir("GET", c + "agentes")
+    if not equipe:
+        raise SystemExit(f"pocket: a sala {s['nome']} não tem ninguém na equipe.")
+    chefe = next((a for a in equipe if a.get("papel") == "coordenador"), None)
+    if not agente and chefe and len(equipe) > 1:
+        pedir("POST", c + "missoes", {"pedido": texto, "entrevista": False})
+        return f"Enviado à equipe da sala {s['nome']}. O coordenador vai dividir o trabalho."
+    a = escolher(equipe, agente, "o agente") if agente else equipe[0]
+    conversa = next((x for x in pedir("GET", c + "sessoes") if x.get("agente_id") == a["id"]), None)
+    if conversa is None:
+        conversa = pedir("POST", c + "sessoes", {"titulo": "Conversa com " + a["nome"], "agente_id": a["id"]})
+    pedir("POST", f"/v1/sessoes/{conversa['id']}/mensagens", {"texto": texto})
+    return f"Enviado para {a['nome']}, na sala {s['nome']}."
+
+
+def main():
+    p = argparse.ArgumentParser(prog="pocket", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("pedido", nargs="*", help="o que a equipe deve fazer")
+    p.add_argument("--sala")
+    p.add_argument("--agente")
+    p.add_argument("--anexar", nargs="+", metavar="ARQUIVO")
+    p.add_argument("--estado", action="store_true")
+    a = p.parse_args()
+    if a.estado:
+        print(json.dumps(estado(), ensure_ascii=False))
+    elif a.anexar:
+        anexar(a.anexar)
+    elif a.pedido:
+        try:
+            print(mandar(" ".join(a.pedido), a.sala, a.agente))
+        except Fechado:
+            raise SystemExit("pocket: o Pocket Team não está aberto. Abra o programa e tente de novo.")
+    else:
+        p.print_help()
+
+
+if __name__ == "__main__":
+    main()

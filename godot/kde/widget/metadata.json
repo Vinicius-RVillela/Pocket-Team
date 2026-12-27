@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Id": "br.pocketteam.equipe",
+    "Name": "Pocket Team: quem está trabalhando",
+    "Description": "Mostra no painel quantos agentes estão trabalhando",
+    "Icon": "pocket-team",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
